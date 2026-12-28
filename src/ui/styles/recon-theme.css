@@ -1,0 +1,1144 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   RECON THEME
+   An analyst-workstation skin over the existing chrome: warm signal amber on
+   cool ink, machined dark surfaces instead of cyan glass, and a stricter type
+   hierarchy (quiet labels, heavy numerals) so numbers read at a glance.
+   Imported last by style.css; every rule here is additive and only overrides
+   colour, type scale, surface treatment and a few geometry refinements.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Surfaces: ink → panel → raised */
+  --bg-dark: #07090c;
+  --recon-ink: #07090c;
+  --recon-panel: #0c1016;
+  --recon-raised: #121a23;
+  --recon-well: #0a0e14;
+  --recon-hairline: rgba(148, 168, 190, 0.14);
+  --recon-hairline-strong: rgba(148, 168, 190, 0.24);
+
+  /* Signal palette */
+  --recon-amber: #f0a63c;
+  --recon-amber-dim: rgba(240, 166, 60, 0.16);
+  --recon-amber-glow: rgba(240, 166, 60, 0.34);
+  --recon-steel: #6fb6e8;
+  --recon-ok: #4fe3a1;
+  --recon-alarm: #ff5d5d;
+  --recon-warn: #f0a63c;
+
+  /* Text */
+  --recon-text: #e6edf3;
+  --recon-text-2: rgba(214, 226, 238, 0.76);
+  --recon-text-3: rgba(178, 196, 214, 0.62);
+
+  /* Re-point the shared tokens at the recon palette */
+  --accent: var(--recon-amber);
+  --accent-dim: var(--recon-amber-dim);
+  --accent-glow: var(--recon-amber-glow);
+  --text-primary: var(--recon-text);
+  --text-secondary: var(--recon-text-2);
+  --text-dim: var(--recon-text-3);
+  --scroll-thumb: rgba(240, 166, 60, 0.42);
+  --scroll-track: rgba(148, 168, 190, 0.08);
+  --smart-auto-color: var(--recon-amber);
+  --smart-auto-border: rgba(240, 166, 60, 0.45);
+  --smart-auto-bg: rgba(240, 166, 60, 0.06);
+
+  /* Glass becomes machined panel: nearly opaque, less blur, crisper rim */
+  --glass-bg: rgba(12, 16, 22, 0.9);
+  --glass-bg-strong: rgba(10, 14, 20, 0.95);
+  --glass-well: rgba(148, 168, 190, 0.06);
+  --glass-well-hover: rgba(148, 168, 190, 0.11);
+  --glass-border: var(--recon-hairline);
+  --glass-border-hover: var(--recon-hairline-strong);
+  --glass-border-focus: rgba(240, 166, 60, 0.6);
+  --glass-focus-ring: 0 0 0 3px rgba(240, 166, 60, 0.14);
+  --glass-divider: rgba(148, 168, 190, 0.1);
+  --glass-blur: 12px;
+  --glass-backdrop: blur(var(--glass-blur)) saturate(1.2);
+  --glass-specular: inset 0 1px 0 rgba(214, 230, 246, 0.07);
+  --glass-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --glass-elevation: var(--glass-specular), var(--glass-shadow);
+
+  /* Tighter radius: machined corners, not pillowed apps */
+  --panel-radius: 6px;
+  --btn-radius: 5px;
+
+  /* Dock labels a touch heavier and tighter */
+  --dock-label-color: rgba(200, 216, 232, 0.72);
+  --dock-label-letter-spacing: 0.1rem;
+}
+
+/* ── Global type refinements ─────────────────────────────────────────────── */
+
+html,
+body {
+  background:
+    radial-gradient(ellipse 120% 70% at 50% 0%, #0c1219 0%, var(--recon-ink) 62%);
+}
+
+/* Tabular numerals everywhere a count can appear */
+#right-context-rail,
+#left-panel-stack,
+#command-dock,
+#intel-hud,
+#title-bar {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Title bar ───────────────────────────────────────────────────────────── */
+
+#title-bar .title-glow {
+  background: radial-gradient(
+    ellipse,
+    var(--recon-amber-dim) 0%,
+    transparent 70%
+  );
+  opacity: 0.5;
+}
+
+#title-bar h1 {
+  font-family: var(--font-sans);
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: 0.22em;
+  color: var(--recon-text);
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.8);
+}
+
+#title-bar .title-logo {
+  width: 38px;
+  filter: drop-shadow(0 0 10px rgba(240, 166, 60, 0.45));
+}
+
+#title-bar .title-accent,
+.loader-content .title-accent {
+  color: var(--recon-amber);
+}
+
+#title-bar .subtitle {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--recon-text-3);
+}
+
+#title-bar .frame-rate-readout {
+  color: var(--recon-amber);
+  font-size: 10px;
+}
+
+/* ── Style indicator (top right) ─────────────────────────────────────────── */
+
+#style-indicator .indicator-label {
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  color: var(--recon-text-3);
+}
+
+#style-indicator .indicator-value {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  color: var(--recon-amber);
+  text-shadow: none;
+  margin-top: 3px;
+}
+
+/* ── Panels (left stack + right context rail) ────────────────────────────── */
+
+#left-panel-stack,
+#right-context-rail {
+  --panel-surface-title: var(--recon-text-2);
+  --panel-surface-shadow: var(--glass-elevation);
+  --panel-surface-error: #ff9b8e;
+  --panel-surface-frame: none;
+  --panel-surface-detail: linear-gradient(
+    180deg,
+    rgba(214, 230, 246, 0.045) 0%,
+    transparent 96px
+  );
+}
+
+/* Panel headers: rule under a quiet label, actions right-aligned */
+[data-panel-header] {
+  gap: 6px;
+  min-height: 34px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--recon-hairline);
+}
+
+.panel-surface-title,
+.ui-panel__title.panel-title {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--recon-text-2);
+  text-transform: uppercase;
+}
+
+/* ── Panel rail (left) ───────────────────────────────────────────────────── */
+
+.ui-rail {
+  gap: 6px;
+  padding: 8px;
+  border-radius: calc(var(--btn-radius) + 6px);
+  border-color: var(--recon-hairline);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-elevation);
+}
+
+.ui-rail__item {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--btn-radius);
+  color: var(--recon-text-2);
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.ui-rail__item:hover {
+  background: var(--recon-well);
+  color: var(--recon-text);
+}
+
+.ui-rail__item--on {
+  background: var(--recon-amber-dim);
+  color: var(--recon-amber);
+  box-shadow: inset 2px 0 0 var(--recon-amber);
+}
+
+.ui-rail__item--on .material-symbols-outlined {
+  color: var(--recon-amber);
+}
+
+/* The name panel beside the left rail: same machined card */
+.gev-panel-rail--left:has(> .ui-rail--expanded)::before {
+  border-color: var(--recon-hairline);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-elevation);
+  width: 150px;
+}
+
+.gev-panel-rail--left .ui-rail--expanded .ui-rail__label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--recon-text-2);
+}
+
+/* ── Context panel: the analyst instrument stack ─────────────────────────── */
+
+#global-context-panel .global-context-panel-inner {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+#global-context-panel .panel-header {
+  border-bottom: 1px solid var(--recon-hairline);
+}
+
+.view-context__title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--recon-text);
+}
+
+.view-context__eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--recon-text-3);
+}
+
+.view-context__label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--recon-text-3);
+}
+
+/* ── Count tiles: big numerals, small tracked labels ─────────────────────── */
+
+.view-context__tiles--counts {
+  gap: 1px;
+  margin-bottom: 0.7rem;
+  border: 1px solid var(--recon-hairline);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--recon-hairline);
+}
+
+.view-context__tiles--counts .view-context__tile,
+.view-context__tiles--counts button.view-context__tile {
+  gap: 0.25rem;
+  padding: 0.7rem 0.75rem 0.65rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--recon-well);
+  transition: background var(--transition-fast);
+}
+
+.view-context__tiles--counts button.view-context__tile:hover,
+.view-context__tiles--counts button.view-context__tile:focus-visible {
+  border: 0;
+  background: var(--recon-raised);
+}
+
+.view-context__tiles--counts .view-context__tile-name {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--recon-text-2);
+}
+
+.view-context__tiles--counts
+  .view-context__tile-name
+  .material-symbols-outlined {
+  color: var(--recon-steel);
+}
+
+.view-context__tiles--counts .view-context__tile--on
+  .view-context__tile-name
+  .material-symbols-outlined {
+  color: var(--recon-amber);
+}
+
+.view-context__tiles--counts .view-context__tile strong {
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--recon-text);
+}
+
+.view-context__tiles--counts .view-context__tile--pending strong {
+  color: var(--recon-text-3);
+}
+
+.view-context__tiles--counts .view-context__tile-age {
+  margin-top: 0.1rem;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: var(--recon-text-3);
+}
+
+/* On/Off becomes a plain status word, not a badge */
+.view-context__tile-on {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--recon-amber);
+}
+
+.view-context__tile-on[data-on='false'] {
+  background: none;
+  color: var(--recon-text-3);
+}
+
+/* ── Layer blocks in Context: hairline rows, not nested cards ────────────── */
+
+.view-context__blocks {
+  display: grid;
+  gap: 1px;
+  border: 1px solid var(--recon-hairline);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--recon-hairline);
+}
+
+.view-context__blocks > .layer-card,
+.view-context__blocks > .view-context__block {
+  border: 0;
+  border-radius: 0;
+  background: var(--recon-well);
+  box-shadow: none;
+}
+
+.view-context__blocks > .layer-card:hover,
+.view-context__blocks > .view-context__block:hover {
+  background: var(--recon-raised);
+}
+
+.layer-card {
+  border-radius: 4px;
+  border-color: var(--recon-hairline);
+  background: var(--recon-well);
+  box-shadow: none;
+}
+
+.view-context__block-name,
+.layer-card__name {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--recon-text);
+}
+
+.view-context__count-unit,
+.view-context__tile-age {
+  color: var(--recon-text-3);
+}
+
+.view-context__dot--ok {
+  background: var(--recon-ok);
+}
+
+.view-context__dot--warn {
+  background: var(--recon-warn);
+}
+
+.view-context__dot--alarm {
+  background: var(--recon-alarm);
+}
+
+/* Data bars get the signal ramp */
+.view-context__bar-segment,
+.layer-bar__segment {
+  border-radius: 1px;
+}
+
+/* ── Command dock: a control deck, not three floating pills ──────────────── */
+
+#command-dock .gev-voice-kicker {
+  color: var(--recon-text-3);
+  letter-spacing: 0.12em;
+}
+
+#gev-voice-button {
+  color: var(--recon-amber);
+  background: var(--recon-amber-dim);
+  border-color: rgba(240, 166, 60, 0.3);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+#gev-voice-button:hover {
+  color: #fff;
+  border-color: var(--recon-amber);
+  box-shadow: 0 0 14px var(--recon-amber-glow);
+}
+
+#gev-voice-status {
+  color: var(--recon-amber);
+}
+
+#gev-voice-control[data-status='listening'] {
+  border-color: rgba(79, 227, 161, 0.5);
+}
+
+#gev-voice-control[data-status='listening'] #gev-voice-status {
+  color: var(--recon-ok);
+}
+
+/* ── Omnibar / search field ──────────────────────────────────────────────── */
+
+.gev-omnibar,
+.omnibar-bar {
+  border-radius: 6px;
+  border-color: var(--recon-hairline);
+  background: var(--glass-bg-strong);
+  box-shadow: var(--glass-elevation);
+}
+
+/* ── HUD: calmer corners, same information ───────────────────────────────── */
+
+#intel-hud[data-hud-style] .hud-where-primary {
+  color: rgba(230, 237, 243, 0.94);
+  letter-spacing: 0.16em;
+}
+
+#intel-hud[data-hud-style] .hud-where-secondary {
+  color: rgba(178, 196, 214, 0.62);
+}
+
+#intel-hud[data-hud-style] .hud-clearance-handle {
+  color: var(--recon-text);
+}
+
+#intel-hud[data-hud-style] .hud-summary::after {
+  background: var(--recon-amber);
+}
+
+#intel-hud[data-hud-style] #hud-rec-dot {
+  background: var(--recon-ok);
+  box-shadow: 0 0 8px rgba(79, 227, 161, 0.6);
+}
+
+#intel-hud[data-hud-style][data-recording='on'] #hud-rec-dot,
+body.recording-mode #intel-hud[data-hud-style] #hud-rec-dot {
+  background: var(--recon-alarm);
+  box-shadow: 0 0 8px rgba(255, 93, 93, 0.7);
+}
+
+/* ── First-run launcher: same bones, recon skin ──────────────────────────── */
+
+#first-run-launcher {
+  border-radius: 8px;
+  border-color: var(--recon-hairline-strong);
+  background: rgba(10, 14, 20, 0.94);
+  box-shadow: var(--glass-elevation);
+}
+
+#first-run-launcher h2 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ── World timeline / bottom dock floor ──────────────────────────────────── */
+
+.world-timeline__track,
+input[type='range'] {
+  accent-color: var(--recon-amber);
+}
+
+/* ── Story entry chip / promo surfaces ───────────────────────────────────── */
+
+#gev-stories .story-entry-btn,
+.stories-entry-btn {
+  border-radius: 6px;
+  border-color: var(--recon-hairline);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-elevation);
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-rail__item,
+  .view-context__tiles--counts button.view-context__tile,
+  .view-context__blocks > .layer-card {
+    transition: none;
+  }
+}
+
+/* ── Narrow screens: keep the tiles legible, no clipped numerals ─────────── */
+
+@media (max-width: 340px) {
+  .view-context__tiles--counts .view-context__tile strong {
+    font-size: 1.3rem;
+  }
+}
+/* ── Stories entry: adopt the recon tokens inside its own scope ──────────── */
+
+#gev-stories {
+  --accent: #f0a63c;
+  --accent-dim: rgba(240, 166, 60, 0.16);
+  --accent-glow: rgba(240, 166, 60, 0.4);
+  --glass-bg: rgba(12, 16, 22, 0.88);
+  --glass-border: rgba(148, 168, 190, 0.16);
+  --glass-border-hover: rgba(148, 168, 190, 0.28);
+  --text-primary: #e6edf3;
+  --text-secondary: rgba(214, 226, 238, 0.62);
+  --text-dim: rgba(178, 196, 214, 0.42);
+  --bg-dark: #07090c;
+  --panel-radius: 6px;
+  --btn-radius: 5px;
+}
+
+#gev-stories .tbtn {
+  border-radius: 5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+#gev-stories .tbtn.accent {
+  border-color: rgba(240, 166, 60, 0.55);
+  color: #f0a63c;
+  background: rgba(240, 166, 60, 0.09);
+  box-shadow: none;
+}
+
+#gev-stories .tbtn.accent:hover {
+  background: rgba(240, 166, 60, 0.16);
+}
+
+#gev-stories .tbtn.solid {
+  background: #f0a63c;
+  color: #14100a;
+}
+
+/* ── Layer panel rows: quiet, rule-separated, amber when on ──────────────── */
+
+.panel-layer-toggle {
+  border-radius: 4px;
+  border-color: rgba(148, 168, 190, 0.14);
+  background: #0a0e14;
+  color: rgba(214, 226, 238, 0.62);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+.panel-layer-toggle:hover,
+.panel-layer-toggle:focus-visible {
+  border-color: rgba(148, 168, 190, 0.24);
+  color: #e6edf3;
+}
+
+.panel-layer-toggle.active {
+  border-color: rgba(240, 166, 60, 0.6);
+  background: rgba(240, 166, 60, 0.14);
+  color: #fff;
+  box-shadow: none;
+}
+
+.data-toggle-row {
+  border-radius: 0;
+}
+
+.data-toggle-row:hover {
+  background: #121a23;
+}
+
+.data-toggle-btn {
+  border-radius: 4px;
+}
+
+/* ── Context breakdown bars: warm-led ramp, same order ───────────────────── */
+
+.view-context__bar [data-tone='0'],
+.view-context__bar-key [data-tone='0']::before {
+  background: #f0a63c;
+}
+
+.view-context__bar [data-tone='1'],
+.view-context__bar-key [data-tone='1']::before {
+  background: #7fd6b0;
+}
+
+.view-context__bar [data-tone='2'],
+.view-context__bar-key [data-tone='2']::before {
+  background: #6fb6e8;
+}
+
+.view-context__bar [data-tone='3'],
+.view-context__bar-key [data-tone='3']::before {
+  background: #b39aea;
+}
+
+.view-context__bar [data-tone='4'],
+.view-context__bar-key [data-tone='4']::before {
+  background: #a6d86a;
+}
+
+.view-context__bar [data-tone='5'],
+.view-context__bar-key [data-tone='5']::before {
+  background: #e8d264;
+}
+
+.view-context__bar [data-tone='6'],
+.view-context__bar-key [data-tone='6']::before {
+  background: #8a9ef2;
+}
+
+.view-context__bar {
+  height: 0.22rem;
+  gap: 3px;
+  border-radius: 1px;
+}
+
+.view-context__bar-key span::before {
+  border-radius: 1px;
+}
+
+/* ── Context rail header controls ────────────────────────────────────────── */
+
+#global-context-panel .panel-header .context-dock-btn,
+#global-context-panel .panel-header .panel-edge-btn {
+  border-radius: 4px;
+  color: rgba(214, 226, 238, 0.62);
+}
+
+#global-context-panel .panel-header .context-dock-btn:hover,
+#global-context-panel .panel-header .panel-edge-btn:hover {
+  color: #f0a63c;
+  background: rgba(240, 166, 60, 0.1);
+}
+
+#global-context-panel .panel-header .panel-divider {
+  background: rgba(148, 168, 190, 0.14);
+}
+
+/* ── Scrollbars: thin, quiet, amber thumb ────────────────────────────────── */
+
+* {
+  scrollbar-color: rgba(240, 166, 60, 0.36) transparent;
+}
+
+.ui-scroll::-webkit-scrollbar-thumb {
+  background: rgba(240, 166, 60, 0.34);
+  border-radius: 3px;
+}
+
+.ui-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(240, 166, 60, 0.52);
+}
+
+/* ── Focus ring: amber on dark, always visible ───────────────────────────── */
+
+:where(
+    button,
+    a[href],
+    input,
+    select,
+    textarea,
+    summary,
+    [tabindex],
+    [role='button'],
+    [role='checkbox'],
+    [role='combobox'],
+    [role='link'],
+    [role='listbox'],
+    [role='menuitem'],
+    [role='menuitemcheckbox'],
+    [role='menuitemradio'],
+    [role='option'],
+    [role='radio'],
+    [role='searchbox'],
+    [role='slider'],
+    [role='spinbutton'],
+    [role='switch'],
+    [role='tab'],
+    [role='textbox'],
+    [role='treeitem']
+  ):focus-visible {
+  outline-color: #f0a63c !important;
+}
+/* ── World timeline: amber live state, amber ticks ───────────────────────── */
+
+#world-timeline .world-timeline-play,
+#world-timeline .world-timeline-live {
+  border-color: var(--recon-hairline-strong);
+  background: var(--recon-well);
+  color: var(--recon-text-2);
+  border-radius: 5px;
+}
+
+#world-timeline .world-timeline-play:hover,
+#world-timeline .world-timeline-live:hover {
+  background: var(--recon-raised);
+  color: var(--recon-text);
+}
+
+#world-timeline .world-timeline-live.is-live {
+  border-color: rgba(240, 166, 60, 0.65);
+  background: rgba(240, 166, 60, 0.16);
+  color: var(--recon-amber);
+}
+
+#world-timeline .world-timeline-time,
+#world-timeline .world-timeline-mark-label {
+  border-color: rgba(240, 166, 60, 0.4);
+  border-radius: 4px;
+}
+
+#world-timeline .world-timeline-tick {
+  background: rgba(240, 166, 60, 0.7);
+}
+
+#world-timeline .world-timeline-scrub::-webkit-slider-thumb {
+  background: #0a0704;
+  box-shadow: 0 0 8px rgba(240, 166, 60, 0.55);
+}
+
+#world-timeline .world-timeline-scrub::-moz-range-thumb {
+  background: #0a0704;
+  box-shadow: 0 0 8px rgba(240, 166, 60, 0.55);
+}
+/* ── Rail: amber active state (rail-split hardcodes cyan with !important) ── */
+
+:root :is(.gev-panel-rail--left, .gev-panel-rail--right)
+  .ui-rail__item.ui-rail__item--on {
+  color: var(--recon-amber) !important;
+}
+
+:root :is(.gev-panel-rail--left, .gev-panel-rail--right) .ui-rail::before {
+  background: var(--recon-amber-dim);
+  border-color: rgba(240, 166, 60, 0.28);
+}
+
+:root :is(.gev-panel-rail--left, .gev-panel-rail--right)
+  .ui-rail:not(.ui-rail--glide)
+  .ui-rail__item.ui-rail__item--on {
+  background: var(--recon-amber-dim);
+  border-color: rgba(240, 166, 60, 0.3);
+  box-shadow: inset 2px 0 0 var(--recon-amber);
+}
+
+/* ── Switch: amber when on ───────────────────────────────────────────────── */
+
+:root .ui-switch[aria-checked='true'] {
+  background: rgba(240, 166, 60, 0.22);
+  border-color: rgba(240, 166, 60, 0.65);
+}
+
+:root .ui-switch[aria-checked='true'] .ui-switch__knob {
+  background: var(--recon-amber);
+}
+
+/* ── Count tiles: a hair more air under the numerals ─────────────────────── */
+
+.view-context__tiles--counts .view-context__tile-age {
+  margin-top: 0.3rem;
+  line-height: 1.3;
+}
+
+/* ── Panel header: title left, actions right, no divider confetti ────────── */
+
+.panel-header .panel-divider {
+  display: none;
+}
+
+#left-panel-stack .panel-header,
+#right-context-rail .panel-header {
+  gap: 4px;
+}
+
+
+
+/* A thin amber underline marks the open panel's title */
+#left-panel-stack > [data-panel-id]:not(.collapsed) > [data-panel-surface] > [data-panel-header] .panel-surface-title,
+#right-context-rail > [data-panel-id]:not(.collapsed) > [data-panel-surface] > [data-panel-header] .panel-surface-title {
+  position: relative;
+  color: var(--recon-text);
+}
+
+#left-panel-stack > [data-panel-id]:not(.collapsed) > [data-panel-surface] > [data-panel-header] .panel-surface-title::after,
+#right-context-rail > [data-panel-id]:not(.collapsed) > [data-panel-surface] > [data-panel-header] .panel-surface-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -11px;
+  width: 22px;
+  height: 2px;
+  background: var(--recon-amber);
+}
+/* ── First-run launcher: the same amber instrument skin ──────────────────── */
+
+.first-run-scanline {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(240, 166, 60, 0.82),
+    transparent
+  );
+}
+
+#first-run-launcher {
+  background: rgba(10, 14, 20, 0.95);
+  border-color: rgba(148, 168, 190, 0.22);
+}
+
+.first-run-hero {
+  border-color: rgba(240, 166, 60, 0.34);
+  background:
+    linear-gradient(180deg, rgba(240, 166, 60, 0.1), transparent 60%),
+    rgba(8, 11, 16, 0.92);
+  box-shadow: 0 0 1.4rem rgba(240, 166, 60, 0.08);
+}
+
+.first-run-preview {
+  border-color: rgba(240, 166, 60, 0.2);
+}
+
+.first-run-preview--god {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(240, 166, 60, 0.14),
+      rgba(8, 11, 16, 0.3)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(240, 166, 60, 0.045) 0 1px,
+      transparent 1px 100%
+    );
+}
+
+.first-run-preview--god i {
+  border-color: rgba(240, 166, 60, 0.72);
+  box-shadow: 0 0 1.2rem rgba(240, 166, 60, 0.16);
+}
+
+.first-run-globe,
+.first-run-callouts {
+  color: rgba(240, 166, 60, 0.62);
+}
+
+.first-run-mode-title strong {
+  color: var(--recon-amber);
+}
+
+.first-run-tag {
+  border-color: rgba(240, 166, 60, 0.36);
+  color: var(--recon-amber);
+}
+
+.first-run-tip-art {
+  background: rgba(8, 11, 16, 0.9);
+  border-color: rgba(148, 168, 190, 0.22);
+  color: var(--recon-amber);
+}
+
+.first-run-suppress input:hover {
+  border-color: rgba(240, 166, 60, 0.7);
+}
+
+.first-run-suppress input:checked {
+  background: var(--recon-amber);
+  border-color: var(--recon-amber);
+}
+
+.first-run-enter {
+  color: #14100a;
+  background: var(--recon-amber);
+  border-color: var(--recon-amber);
+  box-shadow: 0 0 1.4rem rgba(240, 166, 60, 0.28);
+}
+
+.first-run-dismiss {
+  color: var(--recon-text-2);
+}
+
+.first-run-dismiss:hover {
+  color: var(--recon-text);
+}
+
+/* A focus ring on the launcher reads amber like the rest */
+#first-run-launcher:focus,
+#first-run-launcher:focus-visible {
+  outline-color: var(--recon-amber);
+}
+/* ── Data Layers panel: a tighter instrument list ────────────────────────── */
+
+.data-panel-inner,
+#data-panel .panel-surface,
+#left-panel-stack .panel-surface {
+  background: var(--glass-bg);
+  border-color: var(--recon-hairline);
+  box-shadow: var(--glass-elevation);
+}
+
+.data-layer-group-heading {
+  margin: 10px 8px 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--recon-hairline);
+  color: var(--recon-text-3);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.data-toggle-list {
+  gap: 0;
+}
+
+.data-toggle-row {
+  padding: 9px 8px 7px;
+  border-radius: 0;
+  border-bottom: 1px solid rgba(148, 168, 190, 0.07);
+}
+
+.data-toggle-row:hover {
+  background: var(--recon-raised);
+}
+
+.data-icon {
+  filter: saturate(0.85);
+  opacity: 0.9;
+}
+
+.data-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--recon-text);
+}
+
+.data-toggle-meta {
+  font-size: 10px;
+  color: var(--recon-text-3);
+}
+
+.data-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--recon-text-2);
+  letter-spacing: 0;
+}
+
+.data-auto-chip {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  border-radius: 3px;
+  color: var(--recon-amber);
+  background: rgba(240, 166, 60, 0.08);
+  border-color: rgba(240, 166, 60, 0.35);
+}
+
+.data-auto-chip::before {
+  content: none;
+}
+
+/* On/Off toggle reads as an instrument switch */
+.data-toggle-btn {
+  min-width: 30px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  border-color: var(--recon-hairline);
+  background: var(--recon-well);
+  color: var(--recon-text-3);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.data-toggle-btn.active {
+  border-color: rgba(240, 166, 60, 0.6);
+  background: rgba(240, 166, 60, 0.16);
+  color: var(--recon-amber);
+  box-shadow: none;
+}
+
+/* Sub-class chips under a layer: quiet outlined pills */
+.data-toggle-chip {
+  border-radius: 3px;
+  border-color: rgba(148, 168, 190, 0.16);
+  background: var(--recon-well);
+  color: var(--recon-text-2);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+#left-panel-stack .data-toggle-chip.active {
+  border-color: rgba(240, 166, 60, 0.5);
+  background: rgba(240, 166, 60, 0.1);
+  color: var(--recon-amber);
+}
+
+.data-toggle-chip-swatch {
+  border-radius: 1px;
+}
+
+/* "Browse Data Library" dashed button */
+#data-panel .data-library-btn,
+.data-library-browse-btn,
+#data-panel button[data-library-browse] {
+  border-style: dashed;
+  border-color: var(--recon-hairline-strong);
+  border-radius: 4px;
+  color: var(--recon-text-2);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+#data-panel .data-library-btn:hover,
+.data-library-browse-btn:hover,
+#data-panel button[data-library-browse]:hover {
+  border-color: rgba(240, 166, 60, 0.55);
+  color: var(--recon-amber);
+  background: rgba(240, 166, 60, 0.06);
+}
+
+/* ── Entity card: the selected thing's instrument sheet ──────────────────── */
+
+.entity-card {
+  background:
+    linear-gradient(180deg, rgba(240, 166, 60, 0.06) 0, transparent 48px),
+    var(--recon-well);
+  border-color: var(--recon-hairline);
+  border-radius: 4px;
+  color: var(--recon-text);
+}
+
+.entity-card__kind {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--recon-amber);
+}
+
+.entity-card__title {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--recon-text);
+}
+
+#entity-card .entity-card__title {
+  color: var(--recon-text);
+}
+
+.entity-card__close:hover,
+.entity-card__close:focus-visible {
+  background: var(--recon-raised);
+  color: var(--recon-text);
+}
+
+/* ── A single amber hairline at the top edge ties the chrome together ────── */
+
+body:not(.ui-clean-view):not(.recording-mode):not(.cockpit-mode)::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 400;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(240, 166, 60, 0.28) 22%,
+    rgba(240, 166, 60, 0.5) 50%,
+    rgba(240, 166, 60, 0.28) 78%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* ── Panel glow: keep hazards subtle ─────────────────────────────────────── */
+
+#data-panel .panel-glow,
+#utilities-panel .panel-glow {
+  opacity: 0.18;
+}
+/* ── Rail + names panel: override rail-split's !important hardcodes ─────── */
+
+:root :is(.gev-panel-rail--left, .gev-panel-rail--right) .ui-rail {
+  background: rgba(12, 16, 22, 0.92) !important;
+  border-color: var(--recon-hairline) !important;
+  box-shadow: var(--glass-elevation) !important;
+}
+
+:root :is(.gev-panel-rail--left, .gev-panel-rail--right):has(
+    > .ui-rail--expanded
+  )::before {
+  background: rgba(12, 16, 22, 0.92) !important;
+  border-color: var(--recon-hairline) !important;
+  box-shadow: var(--glass-elevation) !important;
+}
+
+:root :is(.gev-panel-rail--left, .gev-panel-rail--right) .ui-rail__label {
+  color: var(--recon-text-2) !important;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+:root :is(.gev-panel-rail--left, .gev-panel-rail--right)
+  .ui-rail__item:hover
+  .ui-rail__label {
+  color: var(--recon-text) !important;
+}
