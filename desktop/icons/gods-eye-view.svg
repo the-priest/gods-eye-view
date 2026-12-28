@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="72%">
+      <stop offset="0" stop-color="#101623"/>
+      <stop offset="0.55" stop-color="#0a0d14"/>
+      <stop offset="1" stop-color="#06080c"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f0a63c" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#f0a63c" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#f0a63c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0d4"/>
+      <stop offset="0.35" stop-color="#f6b455"/>
+      <stop offset="0.75" stop-color="#e08f2c"/>
+      <stop offset="1" stop-color="#9c5514"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe0a8"/>
+      <stop offset="0.5" stop-color="#f0a63c"/>
+      <stop offset="1" stop-color="#c97a22"/>
+    </linearGradient>
+    <radialGradient id="pupil" cx="44%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#241b12"/>
+      <stop offset="0.55" stop-color="#0b0a09"/>
+      <stop offset="1" stop-color="#040404"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="eyeclip">
+      <path d="M30 256 C 110 104, 402 104, 482 256 C 402 408, 110 408, 30 256 Z"/>
+    </clipPath>
+    <clipPath id="irisclip">
+      <circle cx="256" cy="256" r="112"/>
+    </clipPath>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="16" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g stroke="#f0a63c" stroke-opacity="0.06" stroke-width="2">
+    <path d="M0 128H512M0 256H512M0 384H512M128 0V512M256 0V512M384 0V512"/>
+  </g>
+    <circle cx="256" cy="256" r="236" fill="url(#halo)"/>
+
+  <path id="eyeShape" d="M30 256 C 110 104, 402 104, 482 256 C 402 408, 110 408, 30 256 Z"
+        fill="#0b101c" stroke="none"/>
+
+  <g clip-path="url(#eyeclip)">
+    <circle cx="256" cy="256" r="112" fill="none" stroke="#0b0f17" stroke-opacity="0.5" stroke-width="6"/>
+    <circle cx="256" cy="256" r="112" fill="url(#iris)" filter="url(#glow)"/>
+    <g clip-path="url(#irisclip)">
+      <circle cx="256" cy="256" r="66" fill="url(#pupil)"/>
+      <g transform="rotate(-90 256 256)" fill="#f7b453">
+        <path d="M256 196 C 276 198, 296 208, 306 222 C 314 234, 302 242, 290 238 C 286 248, 296 254, 290 264 C 280 276, 264 274, 256 290 C 244 292, 236 282, 236 272 C 222 272, 212 264, 212 252 C 204 244, 208 232, 218 226 C 214 216, 222 206, 234 206 C 242 200, 248 196, 256 196 Z"/>
+        <path d="M300 268 C 312 266, 322 278, 316 288 C 304 296, 294 282, 300 268 Z"/>
+      </g>
+      <circle cx="236" cy="230" r="9" fill="#ffeed6" fill-opacity="0.85"/>
+      <circle cx="236" cy="230" r="20" fill="#ffe9c6" fill-opacity="0.14"/>
+      <ellipse cx="256" cy="196" rx="86" ry="34" fill="url(#sheen)"/>
+    </g>
+  </g>
+
+  <path d="M30 256 C 110 104, 402 104, 482 256 C 402 408, 110 408, 30 256 Z"
+        fill="none" stroke="url(#lid)" stroke-width="9" stroke-linejoin="round" filter="url(#softglow)"/>
+</svg>
