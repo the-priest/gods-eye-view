@@ -536,8 +536,8 @@ input[type='range'] {
   --glass-border: rgba(148, 168, 190, 0.16);
   --glass-border-hover: rgba(148, 168, 190, 0.28);
   --text-primary: #e6edf3;
-  --text-secondary: rgba(214, 226, 238, 0.62);
-  --text-dim: rgba(178, 196, 214, 0.42);
+  --text-secondary: rgba(214, 226, 238, 0.76);
+  --text-dim: rgba(178, 196, 214, 0.62);
   --bg-dark: #07090c;
   --panel-radius: 6px;
   --btn-radius: 5px;
@@ -681,36 +681,6 @@ input[type='range'] {
   background: rgba(240, 166, 60, 0.52);
 }
 
-/* ── Focus ring: amber on dark, always visible ───────────────────────────── */
-
-:where(
-    button,
-    a[href],
-    input,
-    select,
-    textarea,
-    summary,
-    [tabindex],
-    [role='button'],
-    [role='checkbox'],
-    [role='combobox'],
-    [role='link'],
-    [role='listbox'],
-    [role='menuitem'],
-    [role='menuitemcheckbox'],
-    [role='menuitemradio'],
-    [role='option'],
-    [role='radio'],
-    [role='searchbox'],
-    [role='slider'],
-    [role='spinbutton'],
-    [role='switch'],
-    [role='tab'],
-    [role='textbox'],
-    [role='treeitem']
-  ):focus-visible {
-  outline-color: #f0a63c !important;
-}
 /* ── World timeline: amber live state, amber ticks ───────────────────────── */
 
 #world-timeline .world-timeline-play,
@@ -793,7 +763,7 @@ input[type='range'] {
 /* ── Panel header: title left, actions right, no divider confetti ────────── */
 
 .panel-header .panel-divider {
-  display: none;
+  background: none;
 }
 
 #left-panel-stack .panel-header,
@@ -803,22 +773,15 @@ input[type='range'] {
 
 
 
-/* A thin amber underline marks the open panel's title */
-#left-panel-stack > [data-panel-id]:not(.collapsed) > [data-panel-surface] > [data-panel-header] .panel-surface-title,
-#right-context-rail > [data-panel-id]:not(.collapsed) > [data-panel-surface] > [data-panel-header] .panel-surface-title {
-  position: relative;
-  color: var(--recon-text);
+/* The open panel's header carries an amber rule along its bottom edge */
+#left-panel-stack > [data-panel-id]:not(.collapsed) > [data-panel-surface] > [data-panel-header],
+#right-context-rail > [data-panel-id]:not(.collapsed) > [data-panel-surface] > [data-panel-header] {
+  box-shadow: inset 0 -2px 0 var(--recon-amber);
 }
 
-#left-panel-stack > [data-panel-id]:not(.collapsed) > [data-panel-surface] > [data-panel-header] .panel-surface-title::after,
-#right-context-rail > [data-panel-id]:not(.collapsed) > [data-panel-surface] > [data-panel-header] .panel-surface-title::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -11px;
-  width: 22px;
-  height: 2px;
-  background: var(--recon-amber);
+#left-panel-stack > [data-panel-id]:not(.collapsed) > [data-panel-surface] > [data-panel-header] .panel-surface-title,
+#right-context-rail > [data-panel-id]:not(.collapsed) > [data-panel-surface] > [data-panel-header] .panel-surface-title {
+  color: var(--recon-text);
 }
 /* ── First-run launcher: the same amber instrument skin ──────────────────── */
 
@@ -912,7 +875,6 @@ input[type='range'] {
 }
 
 /* A focus ring on the launcher reads amber like the rest */
-#first-run-launcher:focus,
 #first-run-launcher:focus-visible {
   outline-color: var(--recon-amber);
 }
