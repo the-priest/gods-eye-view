@@ -1,5 +1,7 @@
 node_modules
 dist
+__pycache__/
+*.pyc
 # Credential files: Vite's loadEnv (server/standalone/vite.config.js) and
 # scripts/setup-doctor.mjs read .env, .env.local, .env.<mode> and .env.<mode>.local.
 # .env.example is the tracked template.
